@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheWay — Pour la jeunesse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue-deep: #1e3a5f;
+      --blue-main: #2563eb;
+      --blue-light: #dbeafe;
+      --blue-pale: #eff6ff;
+      --blue-sky: #93c5fd;
+      --text-muted: #6b8cb8;
+      --white: #ffffff;
+      --font-title: 'Playfair Display', serif;
+      --font-body: 'Lato', sans-serif;
+    }
+    body { font-family: var(--font-body); color: var(--blue-deep); background: var(--white); line-height: 1.7; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 32px; background: var(--white);
+      border-bottom: 1px solid var(--blue-light);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0; text-decoration: none; }
+    .nav-logo img { height: 48px; width: auto; object-fit: contain; }
+    .nav-links { display: flex; list-style: none; gap: 32px; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 14px; font-weight: 700; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue-main); }
+    .burger { display: none; background: none; border: none; font-size: 22px; cursor: pointer; color: var(--blue-deep); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(150deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%);
+      padding: 80px 32px 60px; text-align: center;
+    }
+    .hero-badge {
+      display: inline-block; background: var(--blue-light); color: var(--blue-main);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 99px; margin-bottom: 20px;
+    }
+    .hero h1 { font-family: var(--font-title); font-size: 42px; color: var(--blue-deep); line-height: 1.25; margin-bottom: 16px; }
+    .hero-content p { font-size: 16px; color: var(--text-muted); max-width: 480px; margin: 0 auto 28px; }
+    .hero-verse {
+      margin: 40px auto 0; padding: 20px 32px;
+      background: rgba(255,255,255,0.65); border-left: 3px solid var(--blue-main);
+      display: inline-block; text-align: left; border-radius: 0 8px 8px 0; max-width: 480px;
+    }
+    .hero-verse blockquote { font-family: var(--font-title); font-size: 18px; color: var(--blue-deep); font-style: italic; }
+    .hero-verse cite { font-size: 13px; color: var(--text-muted); margin-top: 6px; display: block; }
+
+    /* BOUTON */
+    .btn-primary {
+      display: inline-block; background: var(--blue-main); color: var(--white);
+      padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer; transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+    /* VERSET BAR */
+    .verset-bar { background: var(--blue-deep); padding: 14px 24px; text-align: center; }
+    .verset-bar p { color: var(--blue-sky); font-size: 13px; }
+    .verset-bar em { color: var(--white); font-style: italic; }
+
+    /* ENSEIGNEMENTS */
+    .teachings { padding: 64px 0; background: #f8fbff; }
+    .teachings h2 { font-family: var(--font-title); font-size: 30px; color: var(--blue-deep); margin-bottom: 8px; }
+    .subtitle { color: var(--text-muted); font-size: 15px; margin-bottom: 36px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--white); border: 1px solid var(--blue-light); border-radius: 14px;
+      padding: 24px; opacity: 0; transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.2s;
+    }
+    .card:hover { box-shadow: 0 8px 24px rgba(37,99,235,0.08); }
+    .card-featured { grid-column: 1 / -1; background: var(--blue-pale); border-color: #bfdbfe; }
+    .tag {
+      display: inline-block; background: var(--blue-light); color: var(--blue-main);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 99px; margin-bottom: 12px;
+    }
+    .card h3 { font-family: var(--font-title); font-size: 18px; color: var(--blue-deep); margin-bottom: 10px; line-height: 1.35; }
+    .card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+    .duration { font-size: 12px; color: var(--blue-sky); }
+    .read-btn { font-size: 13px; font-weight: 700; color: var(--blue-main); text-decoration: none; }
+    .read-btn:hover { text-decoration: underline; }
+
+    /* PAGE ENSEIGNEMENT INDIVIDUEL */
+    .teaching-page { display: none; padding: 48px 0; background: var(--white); min-height: 60vh; }
+    .teaching-page.active { display: block; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--blue-main); font-size: 14px; font-weight: 700;
+      text-decoration: none; cursor: pointer; margin-bottom: 32px;
+      background: none; border: none;
+    }
+    .back-btn:hover { text-decoration: underline; }
+    .teaching-header { margin-bottom: 32px; }
+    .teaching-header .tag { font-size: 12px; }
+    .teaching-header h1 { font-family: var(--font-title); font-size: 32px; color: var(--blue-deep); line-height: 1.3; margin: 12px 0 8px; }
+    .teaching-header .meta { font-size: 13px; color: var(--text-muted); }
+    .teaching-body { max-width: 680px; }
+    .teaching-body p { font-size: 16px; color: #334e6e; line-height: 1.9; margin-bottom: 20px; }
+    .teaching-body h2 { font-family: var(--font-title); font-size: 22px; color: var(--blue-deep); margin: 32px 0 12px; }
+    .verse-block {
+      border-left: 3px solid var(--blue-main); padding: 16px 20px;
+      background: var(--blue-pale); border-radius: 0 8px 8px 0; margin: 24px 0;
+    }
+    .verse-block p { font-family: var(--font-title); font-style: italic; color: var(--blue-deep); font-size: 17px; margin: 0 0 6px; }
+    .verse-block span { font-size: 13px; color: var(--text-muted); }
+
+    /* CONTACT */
+    .contact { padding: 64px 0; background: var(--white); text-align: center; }
+    .contact h2 { font-family: var(--font-title); font-size: 28px; color: var(--blue-deep); margin-bottom: 8px; }
+    .contact > .container > p { color: var(--text-muted); margin-bottom: 32px; }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; max-width: 500px; margin: 0 auto; }
+    .contact-form input, .contact-form textarea {
+      padding: 12px 16px; border: 1px solid var(--blue-light); border-radius: 8px;
+      font-family: var(--font-body); font-size: 14px; color: var(--blue-deep); outline: none; transition: border-color 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--blue-main); }
+
+    /* FOOTER */
+    .footer { background: var(--blue-deep); padding: 40px 24px; text-align: center; color: var(--blue-sky); }
+    .footer-logo { height: 52px; width: auto; filter: brightness(0) invert(1); opacity: 0.85; margin-bottom: 12px; }
+    .footer p { font-size: 13px; margin-bottom: 4px; }
+    .footer-verse { color: #60a5fa; font-style: italic; margin-top: 12px; font-size: 12px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 28px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .card-featured { grid-column: 1; }
+      .nav-links { display: none; }
+      .burger { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--white); padding: 16px 32px;
+        border-bottom: 1px solid var(--blue-light); gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a class="nav-logo" href="#" onclick="showHome()">
+      <img src="logo_TheWay.jpg" alt="TheWay" />
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showHome()">Accueil</a></li>
+      <li><a href="#enseignements">Enseignements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger">&#9776;</button>
+  </nav>
+
+  <!-- PAGE ACCUEIL -->
+  <div id="homePage">
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-badge">Pour la jeunesse chrétienne</span>
+        <h1>Découvre la Parole<br>qui transforme ta vie</h1>
+        <p>Des enseignements bibliques clairs et profonds pour guider chaque jeune vers Dieu et sa vérité éternelle.</p>
+        <a href="#enseignements" class="btn-primary">Explorer les enseignements</a>
+      </div>
+      <div class="hero-verse">
+        <blockquote>"Je suis le chemin, la vérité et la vie."</blockquote>
+        <cite>— Jean 14:6</cite>
+      </div>
+    </section>
+
+    <section class="verset-bar">
+      <p>✦ Verset du jour · <em>"Car Dieu a tant aimé le monde qu'il a donné son Fils unique."</em> — Jean 3:16 ✦</p>
+    </section>
+
+    <section class="teachings" id="enseignements">
+      <div class="container">
+        <h2>Enseignements</h2>
+        <p class="subtitle">Série biblique conçue pour les jeunes d'aujourd'hui</p>
+        <div class="cards-grid">
+
+          <div class="card card-featured" onclick="showTeaching('identite')">
+            <span class="tag">À la une</span>
+            <h3>Qui suis-je aux yeux de Dieu ?</h3>
+            <p>Identité, valeur et foi : comprends ce que Dieu dit vraiment de toi. Le fondement d'une vie épanouie en Christ.</p>
+            <div class="card-meta">
+              <span class="duration">Série · 5 parties</span>
+              <span class="read-btn">Commencer →</span>
+            </div>
+          </div>
+
+          <div class="card" onclick="showTeaching('existence')">
+            <span class="tag">Foi</span>
+            <h3>Dieu existe-t-il vraiment ?</h3>
+            <p>Réponses honnêtes aux questions que tout jeune se pose sur l'existence de Dieu.</p>
+            <div class="card-meta">
+              <span class="duration">15 min de lecture</span>
+              <span class="read-btn">Lire →</span>
+            </div>
+          </div>
+
+          <div class="card" onclick="showTeaching('priere')">
+            <span class="tag">Prière</span>
+            <h3>Prier sans se décourager</h3>
+            <p>La prière n'est pas un rituel, c'est une relation vivante et personnelle avec Dieu.</p>
+            <div class="card-meta">
+              <span class="duration">10 min de lecture</span>
+              <span class="read-btn">Lire →</span>
+            </div>
+          </div>
+
+          <div class="card" onclick="showTeaching('tentation')">
+            <span class="tag">Vie chrétienne</span>
+            <h3>Comment résister aux tentations ?</h3>
+            <p>La Bible nous donne des outils concrets pour tenir ferme face aux épreuves de la jeunesse.</p>
+            <div class="card-meta">
+              <span class="duration">12 min de lecture</span>
+              <span class="read-btn">Lire →</span>
+            </div>
+          </div>
+
+          <div class="card" onclick="showTeaching('amour')">
+            <span class="tag">Amour</span>
+            <h3>L'amour de Dieu est-il conditionnel ?</h3>
+            <p>Découverte de la grâce divine : Dieu t'aime tel que tu es, pas tel que tu crois devoir être.</p>
+            <div class="card-meta">
+              <span class="duration">8 min de lecture</span>
+              <span class="read-btn">Lire →</span>
+            </div>
+          </div>
+
+          <div class="card" onclick="showTeaching('souffrance')">
+            <span class="tag">Espérance</span>
+            <h3>Quand la vie fait mal : Dieu dans la souffrance</h3>
+            <p>La foi chrétienne ne fuit pas la douleur — elle y apporte la présence de Dieu.</p>
+            <div class="card-meta">
+              <span class="duration">18 min de lecture</span>
+              <span class="read-btn">Lire →</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Une question ? Écris-nous</h2>
+        <p>Notre équipe est là pour t'accompagner dans ta foi.</p>
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="Ton prénom" required />
+          <input type="email" placeholder="Ton adresse email" required />
+          <textarea placeholder="Ton message ou ta question..." rows="4" required></textarea>
+          <button type="submit" class="btn-primary">Envoyer le message</button>
+        </form>
+      </div>
+    </section>
+
+  </div><!-- fin homePage -->
+
+  <!-- PAGES ENSEIGNEMENTS -->
+  <div id="teachingPage" class="teaching-page">
+    <div class="container">
+      <button class="back-btn" onclick="showHome()">← Retour aux enseignements</button>
+      <div id="teachingContent"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <img src="logo_TheWay.jpg" alt="TheWay" class="footer-logo" />
+    <p>Guidant la jeunesse vers Dieu · Burkina Faso</p>
+    <p class="footer-verse">"Que ta Parole soit une lampe à mes pieds." — Psaume 119:105</p>
+  </footer>
+
+  <script>
+    // ===== CONTENU DES ENSEIGNEMENTS =====
+    const teachings = {
+      identite: {
+        tag: 'À la une',
+        titre: 'Qui suis-je aux yeux de Dieu ?',
+        duree: 'Série · 5 parties',
+        contenu: `
+          <div class="verse-block">
+            <p>"Avant même de te former dans le ventre de ta mère, je te connaissais."</p>
+            <span>— Jérémie 1:5</span>
+          </div>
+          <p>Nous vivons dans un monde qui nous définit par nos résultats, notre apparence, nos followers sur les réseaux sociaux. Mais Dieu te regarde différemment. Avant que tu aies fait quoi que ce soit, Il t'a déjà aimé.</p>
+          <h2>Tu es fait à Son image</h2>
+          <p>La Bible dit en Genèse 1:27 que Dieu a créé l'être humain à son image. Cela signifie que tu portes en toi quelque chose de divin — une dignité que personne ne peut t'enlever, quoi que tu aies traversé.</p>
+          <div class="verse-block">
+            <p>"C'est toi qui as formé mes reins, qui m'as tissé dans le sein de ma mère."</p>
+            <span>— Psaume 139:13</span>
+          </div>
+          <h2>Ton identité n'est pas dans ce que tu fais</h2>
+          <p>Beaucoup de jeunes cherchent leur valeur dans leurs études, leur popularité ou leurs relations. Mais en Christ, ton identité est stable. Tu es enfant de Dieu — pas à cause de tes mérites, mais à cause de Sa grâce.</p>
+          <p>Commence aujourd'hui à te voir comme Dieu te voit : précieux, aimé, appelé.</p>
+        `
+      },
+      existence: {
+        tag: 'Foi',
+        titre: 'Dieu existe-t-il vraiment ?',
+        duree: '15 min de lecture',
+        contenu: `
+          <div class="verse-block">
+            <p>"Les cieux racontent la gloire de Dieu, et l'étendue céleste annonce l'œuvre de ses mains."</p>
+            <span>— Psaume 19:1</span>
+          </div>
+          <p>C'est la question que beaucoup de jeunes osent à peine poser. Poser cette question n'est pas un manque de foi — c'est le début d'une foi authentique et mûre.</p>
+          <h2>Les preuves autour de nous</h2>
+          <p>Regarde la complexité d'une cellule vivante, l'ordre parfait de l'univers, la conscience humaine capable d'amour et de justice. Ces réalités pointent vers un Créateur intelligent et personnel.</p>
+          <h2>L'argument du cœur</h2>
+          <p>Le philosophe Blaise Pascal l'a dit : il y a dans chaque cœur humain un vide en forme de Dieu. Nous cherchons tous quelque chose d'infini — dans les relations, la réussite, le plaisir. Seul Dieu peut combler ce vide.</p>
+          <div class="verse-block">
+            <p>"Cherchez le Seigneur pendant qu'il se trouve, invoquez-le pendant qu'il est proche."</p>
+            <span>— Ésaïe 55:6</span>
+          </div>
+          <p>La foi n'est pas aveugle. C'est un pas fait dans la lumière de preuves suffisantes, avec un cœur ouvert à la rencontre.</p>
+        `
+      },
+      priere: {
+        tag: 'Prière',
+        titre: 'Prier sans se décourager',
+        duree: '10 min de lecture',
+        contenu: `
+          <div class="verse-block">
+            <p>"Priez sans cesse."</p>
+            <span>— 1 Thessaloniciens 5:17</span>
+          </div>
+          <p>Beaucoup abandonnent la prière parce qu'ils ne voient pas de résultats immédiats. Mais prier, ce n'est pas passer une commande à Dieu — c'est entrer en relation avec Lui.</p>
+          <h2>La prière comme conversation</h2>
+          <p>Jésus n'a pas donné une formule magique quand il a enseigné la prière. Il a dit "Notre Père" — une adresse familière, intime. Dieu veut t'entendre toi, avec tes mots, tes doutes, tes joies.</p>
+          <h2>Que faire quand Dieu semble silencieux ?</h2>
+          <p>Le silence de Dieu n'est pas Son absence. Parfois Il travaille dans l'invisible. Parfois la réponse viendra différemment de ce qu'on attendait. La persévérance dans la prière forme notre caractère et approfondit notre confiance.</p>
+          <div class="verse-block">
+            <p>"Demandez, et l'on vous donnera ; cherchez, et vous trouverez."</p>
+            <span>— Matthieu 7:7</span>
+          </div>
+        `
+      },
+      tentation: {
+        tag: 'Vie chrétienne',
+        titre: 'Comment résister aux tentations ?',
+        duree: '12 min de lecture',
+        contenu: `
+          <div class="verse-block">
+            <p>"Dieu est fidèle, et il ne permettra pas que vous soyez tentés au-delà de vos forces."</p>
+            <span>— 1 Corinthiens 10:13</span>
+          </div>
+          <p>Être tenté n'est pas un péché. Jésus lui-même a été tenté. La tentation est une invitation — à choisir Dieu plutôt que soi-même.</p>
+          <h2>Connaître ses points faibles</h2>
+          <p>La première stratégie c'est la connaissance de soi. Dans quels moments es-tu le plus vulnérable ? La fatigue, la solitude, les mauvaises fréquentations ? Identifie ces portes et garde-les.</p>
+          <h2>La Parole comme bouclier</h2>
+          <p>Quand Jésus a été tenté au désert, Il a répondu par la Parole de Dieu. Mémoriser des versets bibliques n'est pas vieux jeu — c'est une arme spirituelle réelle et puissante.</p>
+          <div class="verse-block">
+            <p>"J'ai caché ta parole dans mon cœur, afin de ne pas pécher contre toi."</p>
+            <span>— Psaume 119:11</span>
+          </div>
+        `
+      },
+      amour: {
+        tag: 'Amour',
+        titre: "L'amour de Dieu est-il conditionnel ?",
+        duree: '8 min de lecture',
+        contenu: `
+          <div class="verse-block">
+            <p>"Car Dieu a tant aimé le monde qu'il a donné son Fils unique."</p>
+            <span>— Jean 3:16</span>
+          </div>
+          <p>Nous grandissons souvent avec l'idée que l'amour se mérite. Les notes, le comportement, les performances — tout semble conditionner l'amour qu'on reçoit. Dieu fonctionne autrement.</p>
+          <h2>La grâce : être aimé sans le mériter</h2>
+          <p>La grâce est le mot central de l'Évangile. Dieu t'aime non pas parce que tu es parfait, mais parce qu'Il est amour. Rien de ce que tu feras ne pourra te faire perdre cet amour.</p>
+          <div class="verse-block">
+            <p>"Ni la mort, ni la vie... ni aucune autre créature ne pourra nous séparer de l'amour de Dieu."</p>
+            <span>— Romains 8:38-39</span>
+          </div>
+          <p>Ce n'est pas une permission de faire n'importe quoi — c'est une base stable pour grandir. Quand tu sais que tu es aimé inconditionnellement, tu peux changer par amour et non par peur.</p>
+        `
+      },
+      souffrance: {
+        tag: 'Espérance',
+        titre: 'Quand la vie fait mal : Dieu dans la souffrance',
+        duree: '18 min de lecture',
+        contenu: `
+          <div class="verse-block">
+            <p>"L'Éternel est près de ceux qui ont le cœur brisé."</p>
+            <span>— Psaume 34:18</span>
+          </div>
+          <p>Perte d'un proche, trahison d'un ami, échec douloureux, maladie — la vie fait mal. Et souvent la première question qui surgit est : "Où est Dieu dans tout ça ?"</p>
+          <h2>Dieu ne fuit pas la douleur</h2>
+          <p>Jésus a pleuré devant le tombeau de Lazare (Jean 11:35). Il n'a pas dit "tout va bien". Il a pleuré avec ceux qui pleuraient. Dieu n'est pas distant de ta souffrance — Il est au milieu d'elle avec toi.</p>
+          <h2>La souffrance n'a pas le dernier mot</h2>
+          <p>La résurrection de Jésus est la réponse de Dieu à la mort et à la douleur. Ce n'est pas une promesse que tu ne souffriras jamais — c'est la certitude que la souffrance n'est pas la fin de l'histoire.</p>
+          <div class="verse-block">
+            <p>"Je vous laisse la paix, je vous donne ma paix... Que votre cœur ne se trouble point."</p>
+            <span>— Jean 14:27</span>
+          </div>
+          <p>Tu peux apporter ta douleur à Dieu exactement telle qu'elle est. Il peut la porter avec toi.</p>
+        `
+      }
+    };
+
+    // ===== NAVIGATION =====
+    function showTeaching(id) {
+      const t = teachings[id];
+      if (!t) return;
+      document.getElementById('teachingContent').innerHTML = `
+        <div class="teaching-header">
+          <span class="tag">${t.tag}</span>
+          <h1>${t.titre}</h1>
+          <p class="meta">${t.duree}</p>
+        </div>
+        <div class="teaching-body">${t.contenu}</div>
+      `;
+      document.getElementById('homePage').style.display = 'none';
+      const tp = document.getElementById('teachingPage');
+      tp.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showHome() {
+      document.getElementById('homePage').style.display = 'block';
+      document.getElementById('teachingPage').classList.remove('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== BURGER MENU =====
+    document.getElementById('burger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // ===== ANIMATION CARTES =====
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }, i * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(card => observer.observe(card));
+
+    // ===== FORMULAIRE =====
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Message envoyé ! Que Dieu te bénisse. 🙏');
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>
